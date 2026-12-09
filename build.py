@@ -339,8 +339,8 @@ def legal_page(slug, title, description, h1, body_html):
 # ---------------------------------------------------------------------------
 page(
     slug="oilfield-emergency-hauling",
-    title="Oilfield Emergency Hauling | Same-Day Hotshot Freight | H-4 Strategic Solutions",
-    description="Emergency oilfield equipment hauling with nationwide operating authority and primary lanes across Oklahoma, Texas, Arkansas, Kansas, and Missouri, plus extended service into Colorado. Same-day quotes, air-ride gooseneck, 23,000 lb payload.",
+    title="Oilfield Emergency Hauling | H-4 Strategic Solutions",
+    description="Emergency oilfield hotshot hauling out of Fort Gibson, OK. Air-ride gooseneck, 23,000 lb payload, same-day quotes. Primary lanes OK, TX, AR, KS, MO + CO.",
     eyebrow="Oilfield Emergency Services",
     h1_html='Oilfield Emergency Hauling: When A Rig Is Down, <span class="accent">Freight Can&rsquo;t Wait.</span>',
     lede="H-4 Strategic Solutions accepts urgent and after-hours oilfield loads for failed parts, equipment swaps, and other time-sensitive moves. Pickup timing is confirmed directly based on truck position, current commitments, loading requirements, and the driver&rsquo;s available hours of service.",
@@ -370,8 +370,8 @@ page(
 # ---------------------------------------------------------------------------
 page(
     slug="construction-equipment-hauling",
-    title="Construction Equipment Hauling | Hotshot Flatbed Freight | H-4 Strategic Solutions",
-    description="Reliable hotshot hauling for construction equipment with nationwide operating authority and primary lanes across OK, TX, AR, KS, and MO, plus CO. Air-ride gooseneck, 23,000 lb payload, same-day quotes.",
+    title="Construction Equipment Hauling | H-4 Strategic Solutions",
+    description="Construction equipment hotshot hauling from Fort Gibson, OK. Air-ride gooseneck, 23,000 lb payload, same-day quotes. Primary lanes OK, TX, AR, KS, MO + CO.",
     eyebrow="Construction Equipment Hauling",
     h1_html='Construction Equipment Hauling: Keep The <span class="accent">Job Site Moving.</span>',
     lede="A piece of equipment sitting on a trailer waiting for transport is a job site standing still. H-4 moves construction equipment on hotshot timelines instead of standard freight schedules.",
@@ -399,8 +399,8 @@ page(
 # ---------------------------------------------------------------------------
 page(
     slug="aerospace-manufacturing-freight",
-    title="Aerospace Manufacturing Freight Support | H-4 Strategic Solutions",
-    description="Time-critical freight support for aerospace manufacturing and supply chains, with nationwide operating authority and primary lanes across OK, TX, AR, KS, and MO, plus CO. Same-day quotes, dedicated hotshot capacity.",
+    title="Aerospace Manufacturing Freight | H-4 Strategic Solutions",
+    description="Time-critical hotshot freight for aerospace manufacturers and suppliers. Dedicated capacity, same-day quotes. Primary lanes OK, TX, AR, KS, MO + CO.",
     eyebrow="Aerospace Manufacturing Support",
     h1_html='Aerospace Manufacturing Freight: Precision Freight For A <span class="accent">Precision Industry.</span>',
     lede="Aerospace manufacturing supply chains don&rsquo;t tolerate slack. H-4 supports manufacturers and suppliers with hotshot capacity for time-critical components, tooling, and support equipment.",
@@ -428,8 +428,8 @@ page(
 # ---------------------------------------------------------------------------
 page(
     slug="equipment-rental-logistics",
-    title="Equipment Rental Logistics & Delivery | H-4 Strategic Solutions",
-    description="Hotshot delivery and repositioning for equipment rental companies, with nationwide operating authority and primary lanes across OK, TX, AR, KS, and MO, plus CO. Same-day quotes, air-ride gooseneck, 23,000 lb payload.",
+    title="Equipment Rental Logistics | H-4 Strategic Solutions",
+    description="Hotshot delivery and repositioning for rental equipment. Air-ride gooseneck, 23,000 lb payload, same-day quotes. Primary lanes OK, TX, AR, KS, MO + CO.",
     eyebrow="Equipment Rental Logistics",
     h1_html='Equipment Rental Logistics: Turn Rental Units <span class="accent">Faster.</span>',
     lede="For a rental fleet, a unit sitting idle between customers is lost revenue. H-4 helps rental companies move equipment faster: deliveries, inter-yard repositioning, and return pickups.",
@@ -486,8 +486,8 @@ place_schema = {
 }
 
 slug = "coverage-area"
-title = "Service Area | Primary Lanes OK/TX/AR/KS/MO + Colorado | H-4 Strategic Solutions"
-description = "H-4 Strategic Solutions holds nationwide operating authority out of Fort Gibson, Oklahoma, with primary lane density across Oklahoma, Texas, Arkansas, Kansas, and Missouri, plus extended service into Colorado. See coverage and request a quote."
+title = "Hotshot Trucking Service Area | H-4 Strategic Solutions"
+description = "Nationwide authority out of Fort Gibson, OK. Primary lanes in Oklahoma, Texas, Arkansas, Kansas and Missouri, plus extended service into Colorado."
 faqs = [
     ("Which states does H-4 serve?", "Oklahoma, Texas, Arkansas, Kansas, and Missouri are the primary lanes, with extended service into Colorado. H-4 holds nationwide operating authority, and moves beyond roughly 500 miles of Fort Gibson are evaluated individually."),
     ("Where is H-4 based?", "Fort Gibson, Oklahoma."),
