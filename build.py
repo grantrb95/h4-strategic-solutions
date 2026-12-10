@@ -67,7 +67,7 @@ ALL_PAGES = {
     "construction-equipment-hauling": "Construction Equipment Hauling",
     "aerospace-manufacturing-freight": "Aerospace Manufacturing Support",
     "equipment-rental-logistics": "Equipment Rental Logistics",
-    "coverage-area": "Coverage Area",
+    "coverage-area": "Hotshot Trucking Service Area",
 }
 
 
@@ -371,10 +371,10 @@ page(
 page(
     slug="construction-equipment-hauling",
     title="Construction Equipment Hauling | H-4 Strategic Solutions",
-    description="Construction equipment hotshot hauling from Fort Gibson, OK. Air-ride gooseneck, 23,000 lb payload, same-day quotes. Primary lanes OK, TX, AR, KS, MO + CO.",
+    description="Construction equipment hauling from Fort Gibson, OK. Air-ride hotshot gooseneck, 23,000 lb payload, same-day quotes. Primary lanes OK, TX, AR, KS, MO + CO.",
     eyebrow="Construction Equipment Hauling",
     h1_html='Construction Equipment Hauling: Keep The <span class="accent">Job Site Moving.</span>',
-    lede="A piece of equipment sitting on a trailer waiting for transport is a job site standing still. H-4 moves construction equipment on hotshot timelines instead of standard freight schedules.",
+    lede="A piece of equipment sitting on a trailer waiting for transport is a job site standing still. H-4 handles construction equipment hauling on hotshot timelines instead of standard freight schedules.",
     body_paragraphs=[
         "H-4 Strategic Solutions hauls skid steers, compact excavators, attachments, and support machinery within our payload range &mdash; on a hotshot dispatch model rather than a traditional flatbed queue, so a delayed delivery doesn&rsquo;t become a delayed project.",
         "Our air-ride 40-ft gooseneck handles up to 23,000 lb, and because we run hotshot rather than standard freight, we can typically turn a quote request into a scheduled pickup the same day. That matters most when a contractor needs equipment repositioned between sites, a rental unit needs to move fast, or a breakdown means a replacement machine has to arrive before the crew loses a day.",
@@ -487,7 +487,7 @@ place_schema = {
 
 slug = "coverage-area"
 title = "Hotshot Trucking Service Area | H-4 Strategic Solutions"
-description = "Nationwide authority out of Fort Gibson, OK. Primary lanes in Oklahoma, Texas, Arkansas, Kansas and Missouri, plus extended service into Colorado."
+description = "Hotshot trucking out of Fort Gibson, OK. Primary lanes in Oklahoma, Texas, Arkansas, Kansas and Missouri, plus extended service into Colorado."
 faqs = [
     ("Which states does H-4 serve?", "Oklahoma, Texas, Arkansas, Kansas, and Missouri are the primary lanes, with extended service into Colorado. H-4 holds nationwide operating authority, and moves beyond roughly 500 miles of Fort Gibson are evaluated individually."),
     ("Where is H-4 based?", "Fort Gibson, Oklahoma."),
@@ -525,8 +525,8 @@ html = f"""<!DOCTYPE html>
   {render_crumb('Coverage Area', slug)}
   <div class="hero">
     <div class="eyebrow">Service Area</div>
-    <h1>Regional Lanes. <span class="accent">Direct Dispatch.</span></h1>
-    <p class="lede">Based in Fort Gibson, Oklahoma, with five primary lanes, extended service into Colorado, and dispatch decisions made locally.</p>
+    <h1>Hotshot Trucking Service Area: <span class="accent">Regional Lanes, Direct Dispatch.</span></h1>
+    <p class="lede">Hotshot and flatbed trucking out of Fort Gibson, Oklahoma, with five primary lanes, extended service into Colorado, and dispatch decisions made locally.</p>
     <div style="margin-top:28px; display:flex; gap:14px;">
       <a class="btn btn-primary" href="{BASE_URL}/#contact">Request a Quote</a>
       <a class="btn btn-outline" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a>
