@@ -320,6 +320,7 @@ button { cursor:pointer; font-family:inherit; border:none; background:none; colo
   transition:all 0.3s var(--expo);
 }
 .sticky-call:hover { background:var(--accent-l); transform:translateY(-3px); box-shadow:0 8px 32px var(--accent-glow-s); }
+.sticky-call[hidden] { display:none; }
 
 .menu-btn { display:none; flex-direction:column; gap:6px; padding:8px; z-index:1001; }
 .menu-btn span { width:26px; height:2px; background:var(--text); transition:all 0.3s; display:block; }
@@ -896,8 +897,9 @@ button { cursor:pointer; font-family:inherit; border:none; background:none; colo
 /* ================================================================
    CONTACT
    ================================================================ */
+section#contact { scroll-margin-top:0; }
 .contact {
-  padding:110px clamp(20px,5vw,72px);
+  padding:80px clamp(20px,5vw,72px);
   background:var(--bg-deep); position:relative;
 }
 
@@ -915,28 +917,52 @@ button { cursor:pointer; font-family:inherit; border:none; background:none; colo
 .contact-icon { width:44px; height:44px; display:flex; align-items:center; justify-content:center; background:var(--bg-card); border:1px solid var(--border); color:var(--accent); flex-shrink:0; }
 .contact-txt strong { display:block; font-size:0.8rem; color:var(--text); margin-bottom:2px; }
 .contact-txt span { font-size:0.85rem; color:var(--text-2); }
-.contact-txt a:hover span { color:var(--accent); }
+.contact-txt a:hover span { color:var(--accent-l); }
+.contact-txt .email-short { display:none; }
 
-.contact-form { background:var(--bg-card); border:1px solid var(--border); padding:52px; position:relative; }
+.contact-form { min-width:0; background:var(--bg-card); border:1px solid var(--border); padding:clamp(24px,3vw,44px); position:relative; }
 .contact-form::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--accent), var(--yellow), transparent); }
 
-.fg { margin-bottom:24px; }
-.fl { display:block; font-size:0.68rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-3); margin-bottom:8px; }
-.fi,.ft { width:100%; padding:14px 16px; background:var(--bg-secondary); border:1px solid var(--border); color:var(--text); font-family:var(--bd); font-size:0.88rem; transition:border-color 0.3s; outline:none; }
-.fi:focus,.ft:focus { border-color:var(--accent); }
-.ft { min-height:120px; resize:vertical; }
+.fg { margin-bottom:16px; min-width:0; }
+.fl { display:block; font-size:0.875rem; font-weight:600; color:var(--text); margin-bottom:6px; }
+.fl span,.form-hint { font-size:0.8125rem; font-weight:400; color:#bab6b1; }
+.form-hint { line-height:1.5; margin-bottom:8px; }
+.fi,.ft {
+  display:block; width:100%; padding:12px; min-height:48px; scroll-margin-block:16px;
+  background:var(--bg-secondary); border:1px solid #706d70; border-radius:4px;
+  color:var(--text); font:400 1rem/1.4 var(--bd);
+}
+.fi::placeholder,.ft::placeholder { color:var(--text-2); opacity:1; }
+.fi:focus,.ft:focus,.form-btn:focus-visible,.contact a:focus-visible { outline:2px solid var(--accent-l); outline-offset:2px; }
+.ft { min-height:112px; resize:vertical; }
+.form-status { font-size:0.9rem; line-height:1.55; }
+.form-status:not(:empty) { margin-top:16px; }
+.form-status a { color:var(--text); text-decoration:underline; overflow-wrap:anywhere; }
+.form-status.error { color:#ffbaa7; }
 
 .form-btn {
-  width:100%; padding:18px; background:var(--accent); color:#fff;
-  font-weight:600; font-size:0.78rem; letter-spacing:0.07em;
+  width:100%; min-height:52px; padding:14px 10px; background:var(--accent-l); color:var(--bg-deep);
+  font-weight:700; font-size:0.875rem; letter-spacing:0.05em; border-radius:4px;
   text-transform:uppercase; transition:all 0.35s var(--expo);
   display:flex; align-items:center; justify-content:center; gap:10px;
 }
-.form-btn:hover { background:var(--accent-l); transform:translateY(-2px); box-shadow:0 12px 40px var(--accent-glow-s); }
+.form-btn:enabled:hover { background:#ff8154; transform:translateY(-2px); box-shadow:0 12px 40px var(--accent-glow-s); }
+.form-btn:disabled { cursor:wait; }
 
 @media(max-width:900px){
-  .contact-grid{grid-template-columns:1fr;gap:48px}
-  .contact-form{padding:36px 24px}
+  .contact-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .contact-info .stag,.contact-info>p,.contact-item.location,.contact-txt strong{display:none}
+  .contact-info h3{margin-bottom:12px}
+  .contact-items{flex-direction:row;flex-wrap:wrap;gap:8px 20px}
+  .contact-item{gap:8px}
+  .contact-icon{width:auto;height:auto;background:transparent;border:0}
+  .contact-txt a{display:flex;align-items:center;min-height:44px}
+  .contact-txt span{color:var(--text);font-weight:600}
+  .contact-item.dispatch{order:-1}
+  .contact-form{padding:22px 18px}
+}
+@media(min-width:640px) and (max-width:900px){
+  .quote-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
 }
 
 /* ================================================================
@@ -985,20 +1011,30 @@ button { cursor:pointer; font-family:inherit; border:none; background:none; colo
   .hero-btns{gap:12px}
   .btn{width:100%;justify-content:center;padding:15px 24px}
   .scroll-cue{display:none}
-  .sticky-call{right:16px;bottom:16px;padding:12px 16px}
+  .sticky-call{right:16px;bottom:calc(16px + env(safe-area-inset-bottom, 0px));min-height:44px;padding:12px 16px}
   .color-shift-section{padding:88px 20px}
   .color-shift-tag{margin-bottom:28px}
   .services-header{padding:88px 20px 36px}
   .about{padding:88px 20px}
   .about-img-wrap{aspect-ratio:1}
   .mission{padding:96px 20px}
-  .coverage,.contact{padding:88px 20px}
+  .coverage{padding:88px 20px}
   .route-map-wrap{margin-top:32px}
   .footer{padding:52px 20px 88px}
   .footer-top{grid-template-columns:1fr;gap:32px}
   .footer-brand{grid-column:auto}
   .footer-brand img{width:64px;height:64px}
   .footer-bottom{margin-top:40px}
+}
+@media(max-width:900px){
+  .contact{padding:24px clamp(16px,5vw,44px) 40px}
+}
+@media(max-width:480px){
+  .contact-info h3{font-size:clamp(1.85rem,8.8vw,2.5rem)}
+  .contact-items{justify-content:space-between;gap:4px}
+  .contact-txt .email-address{display:none}
+  .contact-txt .email-short{display:inline}
+  .contact-form{padding:20px 14px}
 }
 </style>
 <script>
@@ -1032,7 +1068,7 @@ button { cursor:pointer; font-family:inherit; border:none; background:none; colo
   <div class="hero-bg"></div>
 
   <!-- Sticky Call Button -->
-  <a href="tel:9188695241" class="sticky-call" aria-label="Call H-4 Strategic Solutions">
+  <a href="tel:9188695241" class="sticky-call" aria-label="Call H-4 Strategic Solutions" hidden>
     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.35 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 5.49 5.49l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
     <span>Call Now</span>
   </a>
@@ -1325,34 +1361,54 @@ button { cursor:pointer; font-family:inherit; border:none; background:none; colo
 </section>
 
 <!-- Contact -->
-<section class="contact" id="contact">
+<section class="contact" id="contact" aria-labelledby="quote-heading" tabindex="-1">
   <div class="contact-grid" style="max-width:1280px;margin:0 auto">
-    <div class="contact-info rv-l">
+    <div class="contact-info">
       <div class="stag">Get in Touch</div>
-      <h3>READY TO MOVE FREIGHT <span class="acc">STRATEGICALLY?</span></h3>
-      <p>Whether you need an emergency oilfield run or a recurring logistics partner, we're ready to talk.</p>
+      <h3 id="quote-heading">Request a <span class="acc">freight quote</span></h3>
+      <p>Tell us what you need hauled and when. For time-sensitive loads, call dispatch directly.</p>
       <div class="contact-items">
-        <div class="contact-item">
+        <div class="contact-item email">
           <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-          <div class="contact-txt"><strong>Email</strong><span>Contact@H-4SS.com</span></div>
+          <div class="contact-txt"><strong>Email</strong><a href="mailto:contact@h-4ss.com" aria-label="Email us at contact@h-4ss.com"><span class="email-address">contact@h-4ss.com</span><span class="email-short">Email us</span></a></div>
         </div>
-        <div class="contact-item">
+        <div class="contact-item dispatch">
           <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
-          <div class="contact-txt"><strong>Phone</strong><a href="tel:9188695241"><span>(918) 869-5241</span></a></div>
+          <div class="contact-txt"><strong>Dispatch</strong><a href="tel:+19188695241" aria-label="Call dispatch at (918) 869-5241"><span>(918) 869-5241</span></a></div>
         </div>
-        <div class="contact-item">
+        <div class="contact-item location">
           <div class="contact-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
           <div class="contact-txt"><strong>Location</strong><span>Fort Gibson, Oklahoma</span></div>
         </div>
       </div>
     </div>
-    <div class="contact-form rv-r">
-      <form id="contactForm" onsubmit="handleSubmit(event)">
-        <div class="fg"><label class="fl" for="name">Full Name</label><input class="fi" type="text" id="name" required placeholder="Your name"></div>
-        <div class="fg"><label class="fl" for="company">Company</label><input class="fi" type="text" id="company" placeholder="Company name"></div>
-        <div class="fg"><label class="fl" for="email">Email</label><input class="fi" type="email" id="email" required placeholder="your@email.com"></div>
-        <div class="fg"><label class="fl" for="msg">Freight Details</label><textarea class="ft" id="msg" required placeholder="Origin, destination, equipment type, timeline..."></textarea></div>
-        <button type="submit" class="form-btn">Send Message <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+    <div class="contact-form">
+      <form id="contactForm" action="https://formspree.io/f/mzdayagp" method="post" onsubmit="handleSubmit(event)" aria-labelledby="quote-heading">
+        <div class="quote-fields">
+          <div class="fg">
+            <label class="fl" for="name">Full name</label>
+            <input class="fi" id="name" name="name" autocomplete="name" required placeholder="Your name">
+          </div>
+          <div class="fg">
+            <label class="fl" for="email">Email</label>
+            <input class="fi" type="email" id="email" name="email" autocomplete="email" required placeholder="you@company.com">
+          </div>
+          <div class="fg">
+            <label class="fl" for="phone">Callback number <span>(optional)</span></label>
+            <input class="fi" type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="Phone with area code">
+          </div>
+          <div class="fg">
+            <label class="fl" for="company">Company <span>(optional)</span></label>
+            <input class="fi" id="company" name="company" autocomplete="organization" placeholder="Company name">
+          </div>
+        </div>
+        <div class="fg">
+          <label class="fl" for="msg">Freight details</label>
+          <p id="freight-hint" class="form-hint">Include pickup and delivery cities, timing, and what you&rsquo;re shipping. Add weight and dimensions if known.</p>
+          <textarea class="ft" id="msg" name="message" required aria-describedby="freight-hint" placeholder="Tulsa, OK to Dallas, TX, Friday morning. One skid steer, 8,500 lb."></textarea>
+        </div>
+        <button type="submit" class="form-btn">Request a quote <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+        <div class="form-status" id="quote-status" role="status" aria-live="polite" aria-atomic="true"></div>
       </form>
     </div>
   </div>
@@ -1575,6 +1631,13 @@ const mapObs = new IntersectionObserver((entries) => {
 
 if (routeMapEl) mapObs.observe(routeMapEl);
 
+// Keep the floating call link clear of the form. The quote section has its own phone link.
+const stickyCall = document.querySelector('.sticky-call');
+const quoteSection = document.getElementById('contact');
+new IntersectionObserver(([entry]) => {
+  stickyCall.hidden = entry.isIntersecting;
+}, { rootMargin: '48px 0px' }).observe(quoteSection);
+
 // === Smooth scroll ===
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', function(e) {
@@ -1582,53 +1645,56 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     if (!href || href === '#') return;
     e.preventDefault();
     const t = document.querySelector(href);
-    if (t) window.scrollTo({ top: t.offsetTop - 65, behavior: 'smooth' });
+    if (t === quoteSection) t.focus({ preventScroll: true });
+    if (t) window.scrollTo({ top: t.offsetTop - 65, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   });
 });
 
 // === Form handler ===
+const quoteStatus = document.getElementById('quote-status');
+document.getElementById('contactForm').addEventListener('input', () => {
+  if (quoteStatus.textContent) quoteStatus.textContent = '';
+});
+
 async function handleSubmit(e) {
   e.preventDefault();
   const form = e.target;
   const btn = form.querySelector('.form-btn');
+  if (btn.disabled) return;
   const orig = btn.innerHTML;
-
+  quoteStatus.textContent = '';
+  quoteStatus.classList.remove('error');
   btn.disabled = true;
-  btn.innerHTML = 'Sending...';
-
-  const data = {
-    name: form.querySelector('#name').value,
-    company: form.querySelector('#company').value,
-    email: form.querySelector('#email').value,
-    message: form.querySelector('#msg').value
-  };
+  btn.textContent = 'Sending…';
+  const data = Object.fromEntries(new FormData(form));
 
   try {
-    const res = await fetch('https://formspree.io/f/mzdayagp', {
+    const res = await fetch(form.action, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(data)
     });
 
-    if (res.ok) {
-      if (typeof gtag === 'function') {
-        gtag('event', 'conversion', {
-          'send_to': 'AW-18320893313/Ch54CIvo9-gcEIHLiqBE',
-          'value': 1.0,
-          'currency': 'USD'
-        });
-        gtag('event', 'generate_lead');
-      }
-      btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> Message Sent!';
-      btn.style.background = '#1a8a3e';
-      setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; btn.disabled = false; form.reset(); }, 3000);
-    } else {
-      throw new Error('Server error');
-    }
+    if (!res.ok) throw new Error('Server error');
   } catch (err) {
-    btn.innerHTML = 'Failed — please email Contact@H-4SS.com';
-    btn.style.background = '#c0392b';
-    setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; btn.disabled = false; }, 4000);
+    quoteStatus.classList.add('error');
+    quoteStatus.innerHTML = 'We couldn&rsquo;t confirm your request. Try again, <a href="tel:+19188695241">call dispatch</a> or <a href="mailto:contact@h-4ss.com">email H-4</a>.';
+    quoteStatus.scrollIntoView({block:'nearest'});
+    return;
+  } finally {
+    btn.innerHTML = orig;
+    btn.disabled = false;
+  }
+  form.reset();
+  quoteStatus.textContent = 'Quote request sent. H-4 will follow up to confirm availability and pricing.';
+  quoteStatus.scrollIntoView({block:'nearest'});
+  if (typeof gtag === 'function') {
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18320893313/Ch54CIvo9-gcEIHLiqBE',
+      'value': 1.0,
+      'currency': 'USD'
+    });
+    gtag('event', 'generate_lead');
   }
 }
 </script>
